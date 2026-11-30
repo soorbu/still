@@ -34,8 +34,13 @@ yarn-error.log*
 .env*
 
 # vercel
-.vercel
+.vercel/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Original unoptimised background videos
+public/videos/beach/beach.mp4
+public/videos/fireplace/fireplace.mp4
+public/videos/forest/forest.mp4
+public/videos/river/river.mp4

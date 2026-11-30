@@ -1,8 +1,20 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8F8F6;
+  --foreground: #20201E;
+  --muted: #686862;
+  --surface: #FFFFFF;
+  --border: #E5E5DF;
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #F5F5F2;
+  --muted: #B5B5AE;
+  --surface: #222222;
+  --border: #393939;
 }
 
 @theme inline {
@@ -12,15 +24,445 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #A7A79A;
+  color: #171717;
+}
+
+/* Icon buttons */
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--foreground);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.icon-button:hover {
+  background: var(--border);
+}
+
+/* Primary controls */
+
+.primary-button {
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 13px 27px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  opacity: 0.82;
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Secondary controls */
+
+.secondary-button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 12px 25px;
+  font-size: 13px;
+  color: var(--foreground);
+  transition: background 200ms ease;
+}
+
+.secondary-button:hover {
+  background: var(--border);
+}
+
+/* Duration presets */
+
+.duration-button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 11px 21px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 200ms ease;
+}
+
+.duration-button:hover:not(:disabled) {
+  border-color: var(--foreground);
+  color: var(--foreground);
+  transform: translateY(-1px);
+}
+
+.duration-active {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
+.duration-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Custom duration inputs */
+
+.duration-input {
+  display: block;
+  width: 88px;
+  margin-top: 7px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  outline: none;
+}
+
+.duration-input:focus {
+  border-color: var(--muted);
+}
+
+/* Sidebar navigation */
+
+.sidebar-link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 200ms ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar-link:hover,
+.sidebar-active {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@media (max-width: 480px) {
+  .duration-button {
+    padding: 9px 13px;
+  }
+}
+
+/* Custom timer modal */
+
+.custom-modal-glow {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 25px;
+}
+
+.custom-modal-glow::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.22),
+    rgba(150,150,150,0.04),
+    rgba(255,255,255,0.15)
+  );
+  filter: blur(16px);
+}
+
+.custom-modal-card {
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.22);
+}
+
+.dark .custom-modal-card {
+  background: #222222;
+}
+
+/* Scroll wheel */
+
+.wheel-container {
+  position: relative;
+  width: 100%;
+  max-width: 145px;
+  height: 240px;
+  overflow: hidden;
+}
+
+.wheel-scroll {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.wheel-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-spacer {
+  height: 96px;
+}
+
+.wheel-option {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--muted);
+  opacity: 0.48;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.wheel-selected {
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--foreground);
+  opacity: 1;
+}
+
+/* Fade neighbouring wheel values */
+
+.wheel-container::before,
+.wheel-container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 72px;
+  pointer-events: none;
+}
+
+.wheel-container::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--surface),
+    transparent
+  );
+}
+
+.wheel-container::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    var(--surface),
+    transparent
+  );
+}
+
+.dark .wheel-container::before {
+  background: linear-gradient(to bottom, #222222, transparent);
+}
+
+.dark .wheel-container::after {
+  background: linear-gradient(to top, #222222, transparent);
+}
+
+@media (max-width: 480px) {
+  .custom-modal-card {
+    padding: 25px 20px;
+  }
+
+  .wheel-container {
+    height: 210px;
+  }
+}
+
+/* Full-screen ambient video backgrounds */
+
+.has-video-background {
+  isolation: isolate;
+  background: transparent;
+}
+
+.still-background-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.still-background-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: background 300ms ease;
+}
+
+/* Light mode video overlay */
+
+.still-overlay-light {
+  background: rgba(248, 248, 246, 0.40);
+}
+
+/* Dark mode video overlay */
+
+.still-overlay-dark {
+  background: rgba(15, 15, 14, 0.52);
+}
+
+/* Background picker */
+
+.background-choice {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 13px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--foreground);
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.background-choice:hover {
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+.background-choice-active {
+  border-color: var(--foreground);
+  background: var(--background);
+}
+
+/* Actual JPG video thumbnails */
+
+.background-preview {
+  display: block;
+  width: 62px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* None background placeholder */
+
+.background-preview-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+
+/* Light-mode text readability over videos */
+
+html:not(.dark) .has-video-background header p,
+html:not(.dark) .has-video-background section p,
+html:not(.dark) .has-video-background footer {
+  color: #41413B;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.75);
+}
+
+html:not(.dark) .has-video-background section > div {
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.45);
+}
+
+/* Light-mode duration buttons */
+
+html:not(.dark) .has-video-background .duration-button {
+  background: rgba(248, 248, 246, 0.42);
+  border-color: rgba(32, 32, 30, 0.28);
+  color: #292925;
+}
+
+html:not(.dark) .has-video-background .duration-button:hover:not(:disabled) {
+  background: rgba(248, 248, 246, 0.72);
+  border-color: #20201E;
+  color: #20201E;
+}
+
+html:not(.dark) .has-video-background .duration-button.duration-active {
+  background: #20201E;
+  border-color: #20201E;
+  color: #F8F8F6;
+}
+
+/* Light-mode reset button */
+
+html:not(.dark) .has-video-background .secondary-button {
+  background: rgba(248, 248, 246, 0.28);
+  border-color: rgba(32, 32, 30, 0.35);
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .still-background-video {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
